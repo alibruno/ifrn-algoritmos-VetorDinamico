@@ -33,7 +33,7 @@ public:
         return 0;               // memória usada.
     }
     bool insert_at(unsigned int index, int value) { // Insere elemento no índice index
-        if(index < 0  || index >= this->size_) {
+        if(index < 0  || index > this->size_) { // Pode inserir no size_ imediatamente posterior
 			return false;
 		}
 
@@ -137,17 +137,21 @@ public:
         return true;
     }
     int back() {                 // Retorna o elemento do ``final'' do vetor
-        return this->data[size_ - 1];
+        if(this->size_ == 0){
+            return -1;
+        }
+        return this->data[this->size_ - 1];
     }
     int front() {                // Retorna o elemento do ``início'' do vetor
         return this->data[0];
     }
     bool remove(int value) {     // Remove value do vetor caso esteja presente
-        int index = get_at(value);
-		if(index == -1) {
-			return false;            // Deve retornar true se value foi removido
-		}
-		return remove_at(index);
+        for (int i=0 ; i<this->size_ ; ++i){
+            if (value == this->data[i]) {
+                return remove_at(i);
+            }
+        }
+        return false;
     }
     int find(int value) {        // Retorna o índice de value, −1 caso value não esteja presente
         for (int i=0 ; i<this->size_ ; ++i){
