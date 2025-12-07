@@ -73,10 +73,38 @@ public:
         this->capacity_++;
     }
     bool pop_back() { // Remove um elemento do ``final'' do vetor
-        return false;
+        if(this->tail == nullptr){
+            return false;
+        }
+        if(this->head == this->tail){
+            delete this->tail;
+            this->head = nullptr;
+            this->tail = nullptr;
+        }else {
+            int_node *prev_tail = this->tail->prev;
+            prev_tail->next = nullptr;
+            delete this->tail;
+            this->tail = prev_tail;
+        }
+        this->size_--;
+        return true;
     }
     bool pop_front() { // Remove um elemento do ``início'' do vetor
-        return false;
+        if(this->head == nullptr){
+            return false;
+        }
+        if(this->head == this->tail){
+            delete this->tail;
+            this->head = nullptr;
+            this->tail = nullptr;
+        }else {
+            int_node *second_node = this->head->next;
+            second_node->prev = nullptr;
+            delete this->head;
+            this->head = second_node;
+        }
+        this->size_--;
+        return true;
     }
     int back() { // Retorna o elemento do ``final'' do vetor
         return -1;
