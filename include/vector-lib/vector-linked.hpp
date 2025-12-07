@@ -7,18 +7,22 @@ private:
         int_node *next, *prev;
     };
     int_node *head, *tail;
-    unsigned int size_;
+    unsigned int size_, capacity_;
 
 public:
     vector_linked() {
+        this->head = nullptr;
+        this->tail = nullptr;
+        this->size_ = 0;
+        this->capacity_ = 0;
     }
     ~vector_linked() {
     }
     unsigned int size() { // Retorna a quantidade de elementos armazenados
-        return 0;
+        return this->size_;
     }
     unsigned int capacity() { // Retorna o espaço
-        return 0;
+        return this->capacity_;
     } // reservado para armazenar os elementos
     double percent_occupied() { // Retorna um valor entre 0.0 a 1.0
         return 0;               // com o percentual da memória usada.
@@ -30,6 +34,9 @@ public:
         return false;
     }
     bool is_empty() { // Retorna true se o vetor não contém elementos
+        if(this->size_ == 0){
+            return true;
+        }
         return false;
     }
     int get_at(unsigned int index) { // Retorna elemento no índice index,
@@ -38,8 +45,32 @@ public:
     void clear() { // Remove todos os elementos, deixando o vetor no estado inicial
     }
     void push_back(int value) { // Adiciona um elemento no ``final'' do vetor
+        int_node *new_node = new int_node;
+        new_node->value = value;
+        new_node->next = nullptr;
+        new_node->prev = this->tail;
+        if (this->head == nullptr){
+            this->head = new_node;
+        }else {
+            this->tail->next = new_node;
+        }
+        this->tail = new_node;
+        this->size_++;
+        this->capacity_++;
     }
     void push_front(int value) { // Adiciona um elemento no ``início'' do vetor
+        int_node *new_node = new int_node;
+        new_node->value = value;
+        new_node->next = this->head;
+        new_node->prev = nullptr;
+        if (this->head == nullptr){
+            this->tail = new_node;
+        }else {
+            this->head->prev = new_node;
+        }
+        this->head = new_node;
+        this->size_++;
+        this->capacity_++;
     }
     bool pop_back() { // Remove um elemento do ``final'' do vetor
         return false;
