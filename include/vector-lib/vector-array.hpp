@@ -4,63 +4,173 @@ class vector_array {
 private:
     int *data;
     unsigned int size_, capacity_;
-    void increase_capacity() {}
+    void increase_capacity() {
+        this->capacity_ = this->capacity_ + 8;
+        int* new_data = new int[this->capacity_];
+        for (int i=0 ; i<this->size_ ; ++i){
+            new_data[i] = data[i];
+        }
+        delete [] this->data;
+        this->data = new_data;
+    }
 
 public:
     vector_array() {         // Construtor
+        this->size_ = 0;
+        this->capacity_ = 8;
+        this->data = new int[this->capacity_];
     }
     ~vector_array() { // Destrutor
+        delete [] this->data;
     }
     unsigned int size() { // Retorna a quantidade de elementos armazenados
-        return 0;
+        return this->size_;
     }
     unsigned int capacity() { // Retorna o espaço reservado para armazenar os elementos
-        return 0;
+        return this->capacity_;
     }
     double percent_occupied() { // Retorna um valor entre 0.0 a 1.0 com o percentual da
         return 0;               // memória usada.
     }
     bool insert_at(unsigned int index, int value) { // Insere elemento no índice index
-        return false;
+        if(index < 0  || index >= this->size_) {
+			return false;
+		}
+
+        if(this->size_ == this->capacity_){
+            increase_capacity();
+        }
+
+		int* new_data = new int[this->capacity_];
+        
+		for (int i = 0; i < index; i++) {
+			new_data[i] = this->data[i];
+		}
+        
+        new_data[index] = value;
+		
+        for (int i = index; i < this->size_; i++) {
+			new_data[i+1] = this->data[i];
+		}
+		
+		delete[] this->data;
+		this->data = new_data;
+		this->size_--;
+
+		return true;
     }
     bool remove_at(unsigned int index) { // Remove elemento do índice index
-        return false;
+        if(index < 0 || index >= this->size_) {
+			return false;
+		}
+
+		int* new_data = new int[this->capacity_];
+        
+		for (int i = 0; i < index; i++) {
+			new_data[i] = this->data[i];
+		}
+		for (int i = index + 1; i < this->size_; i++) {
+			new_data[i-1] = this->data[i];
+		}
+		
+		delete[] this->data;
+		this->data = new_data;
+		this->size_--;
+
+		return true;
     }
     bool is_empty() { // Retorna true se o vetor não contém elementos
         return false;
     }
     int get_at(unsigned int index) { // Retorna elemento no índice index,
-        return -1;                   // −1 se índice inválido
+        if (index < 0 or index >= this->size_){
+            return -1;                   // −1 se índice inválido
+        }
+        return this->data[index];      
     }
     void clear() { // Remove todos os elementos, deixando o vetor no estado inicial
+        delete [] this->data;
+        vector_array();
     }
     void push_back(int value) { // Adiciona um elemento no ``final'' do vetor
+        if(this->size_ == this->capacity_){
+            increase_capacity();
+        }
+        this->data[this->size_++] = value;
     }
     void push_front(int value) { // Adiciona um elemento no ``início'' do vetor
+        if(this->size_ == this->capacity_){
+            increase_capacity();
+        }
+
+        int* new_data = new int[this->capacity_];
+        new_data[0] = value;
+        for (int i=0 ; i<this->size_ ; ++i){
+            new_data[i+1] = data[i];
+        }
+        delete [] this->data;
+        this->data = new_data;
+        this->size_++;
     }
     bool pop_back() {            // Remove um elemento do ``final'' do vetor
-        return false;
+        if(this->size_ == 0){
+            return false;
+        }
+        this->size_--;
+        return true;
     }
     bool pop_front() {           // Remove um elemento do ``início'' do vetor
-        return false;
+        if(this->size_ == 0){
+            return false;
+        }
+        int* new_data = new int[this->capacity_];
+        for (int i=1 ; i<this->size_ ; ++i){
+            new_data[i-1] = data[i];
+        }
+        delete [] this->data;
+        this->data = new_data;
+        this->size_--;
+        return true;
     }
     int back() {                 // Retorna o elemento do ``final'' do vetor
-        return -1;
+        return this->data[size_ - 1];
     }
     int front() {                // Retorna o elemento do ``início'' do vetor
-        return -1;
+        return this->data[0];
     }
     bool remove(int value) {     // Remove value do vetor caso esteja presente
-        return false;            // Deve retornar true se value foi removido
+        int index = get_at(value);
+		if(index == -1) {
+			return false;            // Deve retornar true se value foi removido
+		}
+		return remove_at(index);
     }
     int find(int value) {        // Retorna o índice de value, −1 caso value não esteja presente
+        for (int i=0 ; i<this->size_ ; ++i){
+            if (value == this->data[i]) {
+                return i;   
+            }
+        }
         return -1;
     }
     int count(int value) {       // Retorna quantas vezes value occorre no vetor
-        return 0;                // Retorna 0 se value não estiver presente
+        int count_ = 0;
+        for (int i=0 ; i<this->size_ ; ++i){
+            if (value == this->data[i]) {
+                count_++;   
+            }
+        }
+        return count_;                // Retorna 0 se value não estiver presente
     }
     int sum() {                  // Retorna a soma dos elementos do vetor
-        return 0;                // Retorna 0 se o vetor estiver vazio
+        if (this->size_ == 0) {
+            return 0;                // Retorna 0 se o vetor estiver vazio
+        }
+        int sum_ = 0;
+        for (int i=0 ; i<this->size_ ; ++i){
+            sum_ += this->data[i];
+        }
+        return sum_;
     }
 };
 #endif // __VECTOR_LIST_IFRN__
