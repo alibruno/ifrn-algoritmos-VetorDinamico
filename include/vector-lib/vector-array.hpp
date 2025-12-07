@@ -46,7 +46,7 @@ public:
 		for (int i = 0; i < index; i++) {
 			new_data[i] = this->data[i];
 		}
-        
+
         new_data[index] = value;
 		
         for (int i = index; i < this->size_; i++) {
@@ -55,7 +55,7 @@ public:
 		
 		delete[] this->data;
 		this->data = new_data;
-		this->size_--;
+		this->size_++;
 
 		return true;
     }
@@ -80,6 +80,9 @@ public:
 		return true;
     }
     bool is_empty() { // Retorna true se o vetor não contém elementos
+        if(this->size_ == 0){
+            return true;
+        }
         return false;
     }
     int get_at(unsigned int index) { // Retorna elemento no índice index,
@@ -89,8 +92,9 @@ public:
         return this->data[index];      
     }
     void clear() { // Remove todos os elementos, deixando o vetor no estado inicial
+        this->size_ = 0;
         delete [] this->data;
-        vector_array();
+        this->data = new int[this->capacity_];
     }
     void push_back(int value) { // Adiciona um elemento no ``final'' do vetor
         if(this->size_ == this->capacity_){
