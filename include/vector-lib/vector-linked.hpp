@@ -219,10 +219,24 @@ public:
         return -1;
     }
     int count(int value) { // Retorna quantas vezes value occorre no vetor
-        return 0;
+        int sum = 0;
+        int_node* current = this->head;
+        for (int i = 0; i < this->size_; ++i){
+            if(current->value == value){
+                sum++;
+            }
+            current = current->next;
+        }
+        return sum;
     }
     int sum() { // Retorna a soma dos elementos do vetor
-        return 0;
+        int sum = 0;
+        int_node* current = this->head;
+        for (int i = 0; i < this->size_; ++i){
+            sum += current->value;
+            current = current->next;
+        }
+        return sum;
     }
 };
 #endif // __VECTOR_LINKED_IFRN__
