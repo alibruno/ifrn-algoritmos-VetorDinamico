@@ -196,7 +196,7 @@ public:
             return false;
         }
         int_node* current = this->head;
-        for (int i = 0; i < this->size_ - 1; ++i){
+        for (int i = 0; i < this->size_; ++i){
             if(current->value == value){
                 current->prev->next = current->next;
                 current->next->prev = current->prev;
@@ -209,7 +209,13 @@ public:
         return false;
     }
     int find(int value) { // Retorna o índice de value, −1 caso value não esteja presente
-        
+        int_node* current = this->head;
+        for (int i = 0; i < this->size_; ++i){
+            if(current->value == value){
+                return i;
+            }
+            current = current->next;
+        }
         return -1;
     }
     int count(int value) { // Retorna quantas vezes value occorre no vetor
