@@ -7,14 +7,13 @@ private:
         int_node *next, *prev;
     };
     int_node *head, *tail;
-    unsigned int size_, capacity_;
+    unsigned int size_;
 
 public:
     vector_linked() {
         this->head = nullptr;
         this->tail = nullptr;
         this->size_ = 0;
-        this->capacity_ = 0;
     }
     ~vector_linked() {
         int_node* current = this->head;
@@ -28,7 +27,7 @@ public:
         return this->size_;
     }
     unsigned int capacity() { // Retorna o espaço
-        return this->capacity_;
+        return this->size_;
     } // reservado para armazenar os elementos
     double percent_occupied() { // Retorna um valor entre 0.0 a 1.0
         return 0;               // com o percentual da memória usada.
@@ -58,7 +57,6 @@ public:
         current->prev = new_node; 
 
         this->size_++;
-        this->capacity_++;
         return true;
     }
     bool remove_at(unsigned int index) { // Remove elemento do índice index
@@ -110,7 +108,6 @@ public:
         this->head = nullptr;
         this->tail = nullptr;
         this->size_ = 0;
-        this->capacity_ = 0;
     }
     void push_back(int value) { // Adiciona um elemento no ``final'' do vetor
         int_node *new_node = new int_node;
@@ -124,7 +121,6 @@ public:
         }
         this->tail = new_node;
         this->size_++;
-        this->capacity_++;
     }
     void push_front(int value) { // Adiciona um elemento no ``início'' do vetor
         int_node *new_node = new int_node;
@@ -138,7 +134,6 @@ public:
         }
         this->head = new_node;
         this->size_++;
-        this->capacity_++;
     }
     bool pop_back() { // Remove um elemento do ``final'' do vetor
         if(this->tail == nullptr){
