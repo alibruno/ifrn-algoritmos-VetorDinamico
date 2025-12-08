@@ -62,7 +62,25 @@ public:
         return true;
     }
     bool remove_at(unsigned int index) { // Remove elemento do índice index
-        return false;
+        if(this->head == nullptr || index >= this->size_){
+            return false;
+        }
+        
+        int_node* current = this->head;
+        for (int i = 0; i < index; ++i){
+            current = current->next;
+        }
+        
+        // A = [2 4 6 8 10]
+        // P =  0 1 2 3 4
+        // Index: 2
+        // A = [2 4 8 10]
+
+        current->prev->next = current->next;
+        current->next->prev = current->prev;
+        delete current;
+        this->size_--;
+        return true;
     }
     bool is_empty() { // Retorna true se o vetor não contém elementos
         if(this->size_ == 0){
@@ -81,6 +99,18 @@ public:
         return current->value;
     }
     void clear() { // Remove todos os elementos, deixando o vetor no estado inicial
+        // Destrutor 
+        int_node* current = this->head;
+        while (current != nullptr) {
+            int_node* to_remove = current;
+            current = current->next;
+            delete to_remove;
+        }
+        // Construtor
+        this->head = nullptr;
+        this->tail = nullptr;
+        this->size_ = 0;
+        this->capacity_ = 0;
     }
     void push_back(int value) { // Adiciona um elemento no ``final'' do vetor
         int_node *new_node = new int_node;
@@ -148,7 +178,10 @@ public:
         return -1;
     }
     int front() { // Retorna o elemento do ``início'' do vetor
-        return -1;
+        if(this->head == nullptr){
+            return -1;
+        }
+        return this->head->value;
     }
     bool remove(int value) { // Remove value do vetor caso esteja presente
         return false;
