@@ -38,24 +38,34 @@ public:
         }
         
         int_node* current = this->head;
-        for (int i = 0; i < index; ++i){
-            current = current->next;
+        if(index == this->size_){
+            current = this->tail;
+        }else{
+            for (int i = 0; i < index; ++i){
+                current = current->next;
+            }
         }
 
         int_node* new_node = new int_node;
         
-        // A = [2 4 6 8 10]
-        // P =  0 1 2 3 4
-        // Index: 2; Value: 9
-        // A = [2 4 9 6 8 10]
-        
         new_node->value = value;
-        new_node->prev = current->prev;
-        new_node->next = current;
-
-        new_node->prev->next = new_node;
-        current->prev = new_node; 
-
+        if(index == this->size_){
+            new_node->prev = current;
+            new_node->next = nullptr;
+            current->next = new_node;
+            this->tail = new_node;
+        } else if(index == 0){
+            new_node->prev = nullptr;
+            new_node->next = current;
+            current->prev = new_node;
+            this->head = new_node;
+        } else{
+            new_node->prev = current->prev;
+            new_node->next = current;
+            current->prev->next = new_node;
+            current->prev = new_node;
+            
+        }
         this->size_++;
         return true;
     }
@@ -170,7 +180,10 @@ public:
         return true;
     }
     int back() { // Retorna o elemento do ``final'' do vetor
-        return -1;
+        if(this->tail == nullptr){
+            return -1;
+        }
+        return this->tail->value;
     }
     int front() { // Retorna o elemento do ``início'' do vetor
         if(this->head == nullptr){
