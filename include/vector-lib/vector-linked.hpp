@@ -17,6 +17,12 @@ public:
         this->capacity_ = 0;
     }
     ~vector_linked() {
+        int_node* current = this->head;
+        while (current != nullptr) {
+            int_node* to_remove = current;
+            current = current->next;
+            delete to_remove;
+        }
     }
     unsigned int size() { // Retorna a quantidade de elementos armazenados
         return this->size_;
@@ -28,7 +34,32 @@ public:
         return 0;               // com o percentual da memória usada.
     }
     bool insert_at(unsigned int index, int value) { // Insere elemento no índice index
-        return false;
+        if(this->head == nullptr || index > this->size_){ // Pode inserir após o último elemento
+            return false;
+        }
+        
+        int_node* current = this->head;
+        for (int i = 0; i < index; ++i){
+            current = current->next;
+        }
+
+        int_node* new_node = new int_node;
+        
+        // A = [2 4 6 8 10]
+        // P =  0 1 2 3 4
+        // Index: 2; Value: 9
+        // A = [2 4 9 6 8 10]
+        
+        new_node->value = value;
+        new_node->prev = current->prev;
+        new_node->next = current;
+
+        new_node->prev->next = new_node;
+        current->prev = new_node; 
+
+        this->size_++;
+        this->capacity_++;
+        return true;
     }
     bool remove_at(unsigned int index) { // Remove elemento do índice index
         return false;
@@ -40,7 +71,14 @@ public:
         return false;
     }
     int get_at(unsigned int index) { // Retorna elemento no índice index,
-        return -1;                   // −1 se índice inválido
+        if(this->head == nullptr || index >= this->size_){
+            return -1;                   // −1 se índice inválido
+        }
+        int_node* current = this->head;
+        for (int i = 0; i < index; ++i){
+            current = current->next;
+        }
+        return current->value;
     }
     void clear() { // Remove todos os elementos, deixando o vetor no estado inicial
     }
