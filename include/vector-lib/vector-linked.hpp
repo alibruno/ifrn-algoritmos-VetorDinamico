@@ -192,9 +192,24 @@ public:
         return this->head->value;
     }
     bool remove(int value) { // Remove value do vetor caso esteja presente
+        if(this->head == nullptr){
+            return false;
+        }
+        int_node* current = this->head;
+        for (int i = 0; i < this->size_ - 1; ++i){
+            if(current->value == value){
+                current->prev->next = current->next;
+                current->next->prev = current->prev;
+                delete current;
+                this->size_--;
+                return true;
+            }
+            current = current->next;
+        }
         return false;
     }
     int find(int value) { // Retorna o índice de value, −1 caso value não esteja presente
+        
         return -1;
     }
     int count(int value) { // Retorna quantas vezes value occorre no vetor
