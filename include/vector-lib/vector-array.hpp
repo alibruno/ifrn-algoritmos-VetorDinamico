@@ -6,7 +6,7 @@ private:
     unsigned int size_, capacity_;
 
     void increase_capacity() {
-        this->capacity_ = this->capacity_ + 8;
+        this->capacity_ = this->capacity_ * 2;
         int *new_data = new int[this->capacity_];
         for (int i = 0; i < this->size_; ++i) {
             new_data[i] = data[i];
@@ -205,19 +205,19 @@ public:
         return sum_;
     }
 
-    //     void reduce_capacity(){ // redução do espaço de memória (capacidade) quando o uso da memória for menor do que um quarto (1/4) da capacidade.
-    //         if(this->capacity_ == 8){
-    //             return;
-    //         }
-    //         if((this->capacity_)/4 < this->size_){
-    //             this->capacity_ -= 8;
-    //             int* new_data = new int[this->capacity_];
-    //             for (int i=0 ; i<this->size_ ; ++i){
-    //                 new_data[i] = this->data[i];
-    //             }
-    //             delete[] this->data;
-    //             this->data = new_data;
-    //         }
-    //     }
+        void reduce_capacity(){ // redução do espaço de memória (capacidade) quando o uso da memória for menor do que um quarto (1/4) da capacidade.
+            if(this->capacity_ == 8){
+                return;
+            }
+            if((this->capacity_)/4 < this->size_){
+                this->capacity_ /= 2;
+                int* new_data = new int[this->capacity_];
+                for (int i=0 ; i<this->size_ ; ++i){
+                    new_data[i] = this->data[i];
+                }
+                delete[] this->data;
+                this->data = new_data;
+            }
+        }
 };
 #endif // __VECTOR_LIST_IFRN__
