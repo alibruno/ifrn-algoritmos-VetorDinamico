@@ -232,5 +232,35 @@ public:
         delete[] this->data;
         this->data = new_data;
     }
+
+    bool remove_all(int x){
+        if (this->size_ == 0) {
+            return false;
+        }
+
+        bool isRemoved = false;
+        int* new_data = new int[this->capacity_];
+        int count = 0;
+        
+        for (int i = 0; i < this->size_; ++i) {
+            if (x == this->data[i]) {
+                isRemoved = true;
+                count++;
+                continue;
+            }
+            new_data[i - count] = data[i];
+        }
+        delete[] this->data;
+        this->data = new_data;
+        this->size_ -= count;
+        
+        if((this->size_) * 4 <= this->capacity_){
+            reduce_capacity();
+        }
+
+        return isRemoved;
+    }
+
+
 };
 #endif // __VECTOR_LIST_IFRN__

@@ -11,6 +11,8 @@ int main(){
             4. Inserção de um vetor no final de outro vetor.
     */
 
+    // Implementações para a classe vector-array.
+
     // 1. Redução de memória -> reduce_capacity()
     vector_array v;
 
@@ -48,5 +50,25 @@ int main(){
     assert(v.size() == 0);
 
     v.clear();
+
+    // 2. Remoção de todas as ocorrências de um mesmo valor
+    for (int i = 0; i < 5; i++) {
+        v.push_back(i);
+    }
+    v.push_back(0);
+    for (int i = 5; i < 10; i++) {
+        v.push_back(i);
+    }
+    v.push_front(0);
+
+    assert(v.size() == 12);
+    assert(v.remove_all(0));
+    assert(v.size() == 9);
+    
+    assert(!v.remove_all(0));
+    assert(!v.remove_all(25));
+    
+    v.clear();
+
     return 0;
 }
