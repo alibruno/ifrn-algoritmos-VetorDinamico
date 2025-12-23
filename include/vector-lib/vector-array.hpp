@@ -261,6 +261,30 @@ public:
         return isRemoved;
     }
 
+    bool remove_range(int a, int b){
+        if (this->size_ == 0 || a > b || b >= this->size_) {
+            return false;
+        }
 
+        int* new_data = new int[this->capacity_];
+        unsigned int new_size = 0;
+
+        for (int i = 0; i < a + 1; i++) {
+            new_data[new_size++] = this->data[i];
+        }
+        for (int i = b; i < this->size_; i++) {
+            new_data[new_size++] = this->data[i];
+        }
+        
+        delete[] this->data;
+        this->data = new_data;
+        this->size_ = new_size;
+        
+        if((this->size_) * 4 <= this->capacity_){
+            reduce_capacity();
+        }
+
+        return true;
+    }
 };
 #endif // __VECTOR_LIST_IFRN__

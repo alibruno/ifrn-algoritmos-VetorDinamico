@@ -67,8 +67,28 @@ int main(){
     
     assert(!v.remove_all(0));
     assert(!v.remove_all(25));
-    
+
     v.clear();
+    // 3. Remoção de todos os elementos em uma faixa
+    for (int i = 0; i < 5; i++) {
+        v.push_back(i + 1);
+    }
+    assert(v.size() == 5);
+    assert(!v.remove_range(3,1));
+    assert(!v.remove_range(5,8));
+    assert(v.remove_range(1,3));
+    assert(v.size() == 4);
+
+    v.clear();
+    assert(!v.remove_range(2,4));
+
+    for (int i = 0; i < 10; i++) {
+        v.push_back(i + 1);
+    }       
+    assert(v.size() == 10);
+    assert(v.remove_range(1,8));
+    assert(v.size() == 4);
+
 
     return 0;
 }
