@@ -34,6 +34,10 @@ public:
         return this->capacity_;
     }
 
+    int *get_data(){
+        return this->data;
+    }
+
     double percent_occupied() { // Retorna um valor entre 0.0 a 1.0 com o percentual da
         return (this->size_) / (this->capacity_);                      // memória usada.
     }
@@ -225,7 +229,7 @@ public:
         }
         
         this->capacity_ /= 2;
-        int* new_data = new int[this->capacity_];
+        int *new_data = new int[this->capacity_];
         for (int i=0 ; i<this->size_ ; ++i){
             new_data[i] = this->data[i];
         }
@@ -239,7 +243,7 @@ public:
         }
 
         bool isRemoved = false;
-        int* new_data = new int[this->capacity_];
+        int *new_data = new int[this->capacity_];
         int count = 0;
         
         for (int i = 0; i < this->size_; ++i) {
@@ -266,7 +270,7 @@ public:
             return false;
         }
 
-        int* new_data = new int[this->capacity_];
+        int *new_data = new int[this->capacity_];
         unsigned int new_size = 0;
 
         for (int i = 0; i < a + 1; i++) {
@@ -285,6 +289,29 @@ public:
         }
 
         return true;
+    }
+
+    void add_another_vector(vector_array &another_v){
+        int *another_data = another_v.get_data();
+        unsigned int new_size = this->size_ + another_v.size();
+
+        while (new_size >= this->capacity_) {
+            increase_capacity();
+        }
+        
+        int *new_data = new int[this->capacity_];
+        
+        for (int i = 0; i < this->size_; ++i){
+            new_data[i] = this->data[i];
+        }
+        int iter = 0;
+        for (int i = this->size_; i < new_size; ++i){
+            new_data[i] = another_data[iter++];
+        }
+    
+        delete[] this->data;
+        this->data = new_data;
+        this->size_ = new_size;
     }
 };
 #endif // __VECTOR_LIST_IFRN__

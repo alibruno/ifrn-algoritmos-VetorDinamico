@@ -69,6 +69,7 @@ int main(){
     assert(!v.remove_all(25));
 
     v.clear();
+
     // 3. Remoção de todos os elementos em uma faixa
     for (int i = 0; i < 5; i++) {
         v.push_back(i + 1);
@@ -89,6 +90,27 @@ int main(){
     assert(v.remove_range(1,8));
     assert(v.size() == 4);
 
+    v.clear();
+
+    // 4. Inserção de um vetor no final de outro vetor.
+    vector_array another_v;
+    for (int i = 0; i < 10; i++) {
+        v.push_back(i);
+    }
+
+    for (int i = 10; i < 20; i++) {
+        another_v.push_back(i);
+    }
+    assert(v.capacity() == 16);
+    assert(another_v.capacity() == 16);
+    
+    v.add_another_vector(another_v);
+    
+    assert(v.capacity() == 32);
+    assert(v.size() == 20);
+    for (int i = 0; i < 20; i++) {
+        assert(v.get_at(i) == i);
+    }
 
     return 0;
 }
