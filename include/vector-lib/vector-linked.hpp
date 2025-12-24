@@ -258,5 +258,59 @@ public:
         }
         return sum;
     }
+    /*
+    bool remove_all(int x){
+        if (this->head == nullptr) {
+            return false;
+        }
+        int count = 0;
+        int_node *current = this->head;
+        int_node *current_next_pointer = current->next;
+        for (int i = 0; i < this->size_ - 1; ++i) {
+            if (current->value == x) {
+                current_next_pointer = current->next;
+                current->prev->next = current_next_pointer;
+                current->next->prev = current->prev;
+                delete current;
+                current = current_next_pointer->prev;
+                count++;
+                continue;
+                std::cout << count << std::endl;
+            }
+            current = current->next;
+            current_next_pointer = current->next;
+        }
+        this->size_ -= count;
+        return count != 0 ? true : false;
+    }
+    */
+    bool remove_range(int a, int b){
+        if (this->size_ == 0 || a > b || b >= this->size_) {
+            return false;
+        }
+
+        int count = 0;
+        int_node *current = this->head;
+
+        for (int i = 0; i < this->size_; ++i) {
+            if (current == nullptr){
+                break;
+            }
+            if (i > a && i < b) {
+                int_node *current_next = current->next;
+
+                current->prev->next = current_next;
+                current->next->prev = current->prev;
+                delete current;
+
+                current = current_next;
+                count++;
+                continue;
+            }
+            current = current->next;
+        }
+        this->size_ -= count;
+        return count != 0 ? true : false;
+    }
 };
 #endif // __VECTOR_LINKED_IFRN__

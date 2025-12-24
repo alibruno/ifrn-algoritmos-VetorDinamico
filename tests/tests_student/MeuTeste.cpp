@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cassert>
 #include "vector-array.hpp"
+#include "vector-linked.hpp"
 
 int main(){
     /* 
@@ -14,14 +15,14 @@ int main(){
     // Implementações para a classe vector-array.
 
     // 1. Redução de memória -> reduce_capacity()
-    vector_array v;
+    vector_array va;
 
     for (int i = 0; i < 100; i++) {
-        v.push_back(i);
+        va.push_back(i);
     }
-    assert(v.capacity() == 128);
+    assert(va.capacity() == 128);
     for (int i = 0; i < 68; i++) {
-        v.pop_back();
+        va.pop_back();
     }
     /* 
         O array antes da segunda iteração estava com 100 elementos, agora está com 32.
@@ -29,88 +30,119 @@ int main(){
             32*4 <= 128 (capacidade atual);
         A capacidade deverá ser reduzida pela metade (64).
     */
-    assert(v.capacity() == 64);
+    assert(va.capacity() == 64);
     
     for (int i = 0; i < 24; i++) {
-        v.pop_back();
+        va.pop_back();
     }
-    assert(v.capacity() == 16);
-    assert(v.size() == 8);
+    assert(va.capacity() == 16);
+    assert(va.size() == 8);
     
     for (int i = 0; i < 4; i++) {
-        v.pop_back();
+        va.pop_back();
     }    
-    assert(v.capacity() == 8);
-    assert(v.size() == 4);
+    assert(va.capacity() == 8);
+    assert(va.size() == 4);
     
     for (int i = 0; i < 4; i++) {
-        v.pop_back();
+        va.pop_back();
     }
-    assert(v.capacity() == 8);
-    assert(v.size() == 0);
+    assert(va.capacity() == 8);
+    assert(va.size() == 0);
 
-    v.clear();
+    va.clear();
 
     // 2. Remoção de todas as ocorrências de um mesmo valor
     for (int i = 0; i < 5; i++) {
-        v.push_back(i);
+        va.push_back(i);
     }
-    v.push_back(0);
+    va.push_back(0);
     for (int i = 5; i < 10; i++) {
-        v.push_back(i);
+        va.push_back(i);
     }
-    v.push_front(0);
+    va.push_front(0);
 
-    assert(v.size() == 12);
-    assert(v.remove_all(0));
-    assert(v.size() == 9);
+    assert(va.size() == 12);
+    assert(va.remove_all(0));
+    assert(va.size() == 9);
     
-    assert(!v.remove_all(0));
-    assert(!v.remove_all(25));
+    assert(!va.remove_all(0));
+    assert(!va.remove_all(25));
 
-    v.clear();
+    va.clear();
 
     // 3. Remoção de todos os elementos em uma faixa
     for (int i = 0; i < 5; i++) {
-        v.push_back(i + 1);
+        va.push_back(i + 1);
     }
-    assert(v.size() == 5);
-    assert(!v.remove_range(3,1));
-    assert(!v.remove_range(5,8));
-    assert(v.remove_range(1,3));
-    assert(v.size() == 4);
+    assert(va.size() == 5);
+    assert(!va.remove_range(3,1));
+    assert(!va.remove_range(5,8));
+    assert(va.remove_range(1,3));
+    assert(va.size() == 4);
 
-    v.clear();
-    assert(!v.remove_range(2,4));
+    va.clear();
+    assert(!va.remove_range(2,4));
 
     for (int i = 0; i < 10; i++) {
-        v.push_back(i + 1);
+        va.push_back(i + 1);
     }       
-    assert(v.size() == 10);
-    assert(v.remove_range(1,8));
-    assert(v.size() == 4);
+    assert(va.size() == 10);
+    assert(va.remove_range(1,8));
+    assert(va.size() == 4);
 
-    v.clear();
+    va.clear();
 
     // 4. Inserção de um vetor no final de outro vetor.
     vector_array another_v;
     for (int i = 0; i < 10; i++) {
-        v.push_back(i);
+        va.push_back(i);
     }
 
     for (int i = 10; i < 20; i++) {
         another_v.push_back(i);
     }
-    assert(v.capacity() == 16);
+    assert(va.capacity() == 16);
     assert(another_v.capacity() == 16);
     
-    v.add_another_vector(another_v);
+    va.add_another_vector(another_v);
     
-    assert(v.capacity() == 32);
-    assert(v.size() == 20);
+    assert(va.capacity() == 32);
+    assert(va.size() == 20);
     for (int i = 0; i < 20; i++) {
-        assert(v.get_at(i) == i);
+        assert(va.get_at(i) == i);
     }
+
+    va.clear();
+
+    // Implementações para a classe vector-linked.
+    vector_linked vl;
+    
+    // 1. Redução de memória -> reduce_capacity()
+    //      Não é necessário implementar.
+    // 2. Remoção de todas as ocorrências de um mesmo valor
+    //
+    // 3. Remoção de todos os elementos em uma faixa
+    for (int i = 0; i < 5; i++) {
+        vl.push_back(i + 1);
+    }
+    assert(vl.size() == 5);
+    assert(!vl.remove_range(3,1));
+    assert(!vl.remove_range(5,8));
+    assert(vl.remove_range(1,3));
+    assert(vl.size() == 4);
+
+    vl.clear();
+    assert(!vl.remove_range(2,4));
+
+    for (int i = 0; i < 10; i++) {
+        vl.push_back(i + 1);
+    }       
+    assert(vl.size() == 10);
+    assert(vl.remove_range(1,8));
+    assert(vl.size() == 4);
+
+    vl.clear();
 
     return 0;
 }

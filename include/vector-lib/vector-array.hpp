@@ -242,13 +242,11 @@ public:
             return false;
         }
 
-        bool isRemoved = false;
         int *new_data = new int[this->capacity_];
         int count = 0;
         
         for (int i = 0; i < this->size_; ++i) {
             if (x == this->data[i]) {
-                isRemoved = true;
                 count++;
                 continue;
             }
@@ -262,7 +260,7 @@ public:
             reduce_capacity();
         }
 
-        return isRemoved;
+        return count != 0 ? true : false;
     }
 
     bool remove_range(int a, int b){
