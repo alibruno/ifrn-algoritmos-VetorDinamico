@@ -114,7 +114,8 @@ int main(){
     }
 
     va.clear();
-
+    another_v.clear();
+    
     // Implementações para a classe vector-linked.
     vector_linked vl;
     
@@ -164,5 +165,27 @@ int main(){
 
     vl.clear();
 
+    // 4. Inserção de um vetor no final de outro vetor.
+    /*
+    vector_linked another_vl;
+    for (int i = 0; i < 10; i++) {
+        vl.push_back(i);
+    }
+
+    for (int i = 10; i < 20; i++) {
+        another_vl.push_back(i);
+    }
+    
+    vl.add_another_vector(another_vl);
+    
+    assert(vl.size() == 20);
+    for (int i = 0; i < 20; i++) {
+        assert(vl.get_at(i) == i);
+    }
+
+    vl.clear();
+    another_vl.clear();
+    */
+   
     return 0;
 }

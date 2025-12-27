@@ -34,6 +34,10 @@ public:
         return this->size_;
     }
 
+    int_node *get_head(){
+        return this->head;
+    }
+
     double percent_occupied() {               // Retorna um valor entre 0.0 a 1.0
         return 1.0; // com o percentual da memória usada.
     }
@@ -269,20 +273,14 @@ public:
         int_node *current_next_pointer = current->next;
         for (int i = 0; i < this->size_ - 1; ++i) {
             if (current->value == x) {
-                if(current->prev == nullptr){
-
-                } else if(current->next == nullptr){
-                    
-                } else{
-                    current_next_pointer = current->next;
-                    current->prev->next = current_next_pointer;
-                    current->next->prev = current->prev;
-                    delete current;
-                    current = current_next_pointer->prev;
-                    count++;
-                    continue;
-                    std::cout << count << std::endl;
-                }
+                current_next_pointer = current->next;
+                current->prev->next = current_next_pointer;
+                current->next->prev = current->prev;
+                delete current;
+                current = current_next_pointer->prev;
+                count++;
+                continue;
+                std::cout << count << std::endl;
             }
             current = current->next;
             current_next_pointer = current->next;
@@ -318,6 +316,21 @@ public:
         }
         this->size_ -= count;
         return count != 0;
+    }
+
+    void add_another_vector(vector_linked &another_v){
+        unsigned int size_another= another_v.size();
+        int_node *this_current = this->tail;
+        int_node *obj_current = another_v.get_head();
+
+        for (int i = 0; i < size_another; ++i) {
+            this_current->next = obj_current;
+            obj_current->prev = this_current;
+            obj_current->next = nullptr;
+            this_current = obj_current;
+            obj_current = obj_current->next;
+        }
+        
     }
 };
 #endif // __VECTOR_LINKED_IFRN__
