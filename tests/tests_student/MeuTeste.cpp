@@ -13,9 +13,9 @@ int main(){
     */
 
     // Implementações para a classe vector-array.
+    vector_array va;
 
     // 1. Redução de memória -> reduce_capacity()
-    vector_array va;
 
     for (int i = 0; i < 100; i++) {
         va.push_back(i);
@@ -121,7 +121,27 @@ int main(){
     // 1. Redução de memória -> reduce_capacity()
     //      Não é necessário implementar.
     // 2. Remoção de todas as ocorrências de um mesmo valor
-    //
+    /*
+    for (int i = 0; i < 5; i++) {
+        vl.push_back(i);
+    }
+    vl.push_back(0);
+    for (int i = 5; i < 10; i++) {
+        vl.push_back(i);
+    }
+    vl.push_front(0);
+    assert(vl.size() == 12);
+    assert(vl.remove_all(0));
+    assert(vl.size() == 9);
+    
+    
+    assert(!vl.remove_all(0));
+    std::cout << 2 << std::endl;
+    assert(!vl.remove_all(25));
+    std::cout << 3 << std::endl;
+
+    vl.clear();
+    */
     // 3. Remoção de todos os elementos em uma faixa
     for (int i = 0; i < 5; i++) {
         vl.push_back(i + 1);

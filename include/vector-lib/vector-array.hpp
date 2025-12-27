@@ -260,7 +260,7 @@ public:
             reduce_capacity();
         }
 
-        return count != 0 ? true : false;
+        return count != 0;
     }
 
     bool remove_range(int a, int b){

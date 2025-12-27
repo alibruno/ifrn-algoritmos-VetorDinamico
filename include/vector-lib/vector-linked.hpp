@@ -1,5 +1,6 @@
 #ifndef __VECTOR_LINKED_IFRN__
 #define __VECTOR_LINKED_IFRN__
+#include <iostream>
 class vector_linked {
 private:
     struct int_node {
@@ -258,7 +259,7 @@ public:
         }
         return sum;
     }
-    /*
+    
     bool remove_all(int x){
         if (this->head == nullptr) {
             return false;
@@ -268,22 +269,28 @@ public:
         int_node *current_next_pointer = current->next;
         for (int i = 0; i < this->size_ - 1; ++i) {
             if (current->value == x) {
-                current_next_pointer = current->next;
-                current->prev->next = current_next_pointer;
-                current->next->prev = current->prev;
-                delete current;
-                current = current_next_pointer->prev;
-                count++;
-                continue;
-                std::cout << count << std::endl;
+                if(current->prev == nullptr){
+
+                } else if(current->next == nullptr){
+                    
+                } else{
+                    current_next_pointer = current->next;
+                    current->prev->next = current_next_pointer;
+                    current->next->prev = current->prev;
+                    delete current;
+                    current = current_next_pointer->prev;
+                    count++;
+                    continue;
+                    std::cout << count << std::endl;
+                }
             }
             current = current->next;
             current_next_pointer = current->next;
         }
         this->size_ -= count;
-        return count != 0 ? true : false;
+        return count != 0;
     }
-    */
+
     bool remove_range(int a, int b){
         if (this->size_ == 0 || a > b || b >= this->size_) {
             return false;
@@ -297,20 +304,20 @@ public:
                 break;
             }
             if (i > a && i < b) {
-                int_node *current_next = current->next;
+                int_node *current_next_pointer = current->next;
 
-                current->prev->next = current_next;
+                current->prev->next = current_next_pointer;
                 current->next->prev = current->prev;
                 delete current;
 
-                current = current_next;
+                current = current_next_pointer;
                 count++;
                 continue;
             }
             current = current->next;
         }
         this->size_ -= count;
-        return count != 0 ? true : false;
+        return count != 0;
     }
 };
 #endif // __VECTOR_LINKED_IFRN__
